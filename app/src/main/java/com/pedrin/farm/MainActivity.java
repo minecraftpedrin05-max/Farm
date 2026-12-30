@@ -13,8 +13,6 @@ import rikka.shizuku.Shizuku;
 
 public class MainActivity extends Activity {
   private String current;
-  private float x, y;
-  private long down;
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
@@ -59,12 +57,9 @@ public class MainActivity extends Activity {
       public void surfaceDestroyed(SurfaceHolder h) { FarmService.show(null); }
     });
     game.setOnTouchListener((v, e) -> {
-      float px = e.getX() * FarmService.width / v.getWidth();
-      float py = e.getY() * FarmService.height / v.getHeight();
-      if (e.getAction() == MotionEvent.ACTION_DOWN) { x = px; y = py; down = e.getEventTime(); }
-      if (e.getAction() == MotionEvent.ACTION_UP && FarmService.display != null)
-        Shell.run("input", "-d", FarmService.number(), "swipe", "" + (int) x, "" + (int) y,
-            "" + (int) px, "" + (int) py, "" + Math.max(50, e.getEventTime() - down));
+      if (FarmService.display != null)
+        Touch.send(e, (float) FarmService.width / v.getWidth(), (float) FarmService.height / v.getHeight(),
+            FarmService.display.getDisplay().getDisplayId());
       return true;
     });
     // mantem a proporcao da tela do jogo
