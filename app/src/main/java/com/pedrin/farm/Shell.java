@@ -4,7 +4,11 @@ import java.lang.reflect.Method;
 import rikka.shizuku.Shizuku;
 
 class Shell {
-  static boolean run(String... cmd) {
+  private static final java.util.concurrent.ExecutorService QUEUE = java.util.concurrent.Executors.newSingleThreadExecutor();
+
+  static void run(String... cmd) { QUEUE.execute(() -> exec(cmd)); }
+
+  private static boolean exec(String[] cmd) {
     try {
       Method m = Shizuku.class.getDeclaredMethod("newProcess", String[].class, String[].class, String.class);
       m.setAccessible(true);
